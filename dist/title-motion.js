@@ -29,7 +29,12 @@
         const word = document.createElement('span');
         word.className = 'motion-word';
         word.setAttribute('aria-hidden', 'true');
-        Array.from(part).forEach(character => {
+        const characters = Array.from(part).reduce((result, character) => {
+          if ((character === '\uFE0E' || character === '\uFE0F') && result.length) result[result.length - 1] += character;
+          else result.push(character);
+          return result;
+        }, []);
+        characters.forEach(character => {
           const letter = document.createElement('span');
           letter.className = 'motion-letter';
           letter.style.setProperty('--letter-delay', `${Math.min(index++, 18) * 26}ms`);
